@@ -1,48 +1,119 @@
-# Repository Guidelines
+# AGENTS.md
 
-## Project Structure & Module Organization
+## 1. Scopo e Ambito
 
-This repository is currently initialized with Git and a Visual Studio/.NET-oriented `.gitignore`. No application source, tests, or build files are present yet. When adding code, keep the root focused on repository-level files such as `README.md`, `.gitignore`, solution files, and CI configuration.
+Questo file contiene solo istruzioni sulla struttura del progetto e richiami ai moduli condivisi in shared/.
 
-Recommended layout for future .NET work:
+## 2. Regole di Collaborazione
 
-- `src/` for production projects, grouped by service or application.
-- `tests/` for automated test projects that mirror `src/` structure.
-- `docs/` for architecture notes, API documentation, and operational guides.
-- `assets/` only for static project assets that must be versioned.
+Vedi shared/regole-collaborazione.md
 
-Example: `src/LLM.Wiki.Api/` and `tests/LLM.Wiki.Api.Tests/`.
+## 3. Workflow Operativo
 
-## Build, Test, and Development Commands
+Vedi shared/workflow-operativo.md
 
-No build system is committed yet. Add commands here when a solution, project, or package manifest is introduced.
+## 4. Struttura del Progetto e Organizzazione dei Moduli
 
-Expected future commands:
+Il repository è attualmente inizializzato con Git e con un `.gitignore` orientato a Visual Studio/.NET.
 
-- `dotnet build` builds all .NET projects from the solution or current directory.
-- `dotnet test` runs all discovered .NET test projects.
-- `dotnet run --project src/<ProjectName>` starts a local app when applicable.
+Al momento non sono presenti sorgenti applicativi, test o file di build.
 
-Do not document commands that are not supported by committed files.
+Quando verrà aggiunto codice, mantieni nella root solo file di livello repository, ad esempio `README.md`, `.gitignore`, file `.sln` e configurazione CI.
 
-## Coding Style & Naming Conventions
+Struttura consigliata per il lavoro .NET futuro:
 
-For C# projects, use four-space indentation, nullable reference types where practical, and clear names that describe domain behavior. Use `PascalCase` for public types and members, `camelCase` for local variables and parameters, and `Async` suffixes for asynchronous methods.
+- `src/` per progetti di produzione, raggruppati per servizio o applicazione.
+- `tests/` per progetti di test automatici che rispecchiano la struttura di `src/`.
+- `docs/` per note architetturali, documentazione API e guide operative.
+- `assets/` solo per asset statici del progetto che devono essere versionati.
 
-Keep namespaces aligned with folder structure. Prefer small, testable classes over broad utility objects. If frontend code is added, use strongly typed TypeScript and keep component, service, and model names explicit.
+Esempio: `src/LLM.Wiki.Api/` e `tests/LLM.Wiki.Api.Tests/`.
 
-## Testing Guidelines
+## 5. Comandi di Build, Test e Sviluppo
 
-Place tests under `tests/` and name test projects with the `.Tests` suffix. Prefer xUnit for .NET tests unless the repository adopts another framework. Use descriptive test names that state the scenario and expected result, for example `GetPage_WhenPageExists_ReturnsContent`.
+Non è ancora presente un sistema di build nel repository.
 
-Run the full test suite before opening a pull request once test projects exist.
+Aggiungi o aggiorna questa sezione quando viene introdotto un file `.sln`, un progetto `.csproj` o un manifest di package.
 
-## Commit & Pull Request Guidelines
+Comandi previsti per progetti .NET futuri:
 
-Current history contains a single initialization commit, so no strict convention is established. Use concise, imperative commit messages such as `Add wiki API skeleton` or `Configure test project`.
+- `dotnet build` compila tutti i progetti .NET dalla solution o dalla directory corrente.
+- `dotnet test` esegue tutti i progetti di test .NET rilevati.
+- `dotnet run --project src/<ProjectName>` avvia un'app locale quando applicabile.
 
-Pull requests should include a short summary, validation steps, linked issues when relevant, and screenshots or API examples for user-facing changes.
+Non documentare comandi che non sono supportati da file versionati nel repository.
 
-## Security & Configuration Tips
+## 6. Stile del Codice e Convenzioni di Naming
 
-Do not commit secrets, `.env` files, user-specific IDE settings, build outputs, or generated logs. Keep configuration examples sanitized and document required environment variables in `README.md` or `docs/`.
+Per progetti C#, usa indentazione a quattro spazi, nullable reference types dove pratico e nomi chiari che descrivano il comportamento di dominio.
+
+Usa `PascalCase` per tipi e membri pubblici, `camelCase` per variabili locali e parametri, e il suffisso `Async` per i metodi asincroni.
+
+Mantieni i namespace allineati alla struttura delle cartelle.
+
+Preferisci classi piccole e testabili rispetto a oggetti utility troppo ampi.
+
+Se viene aggiunto codice frontend, usa TypeScript fortemente tipizzato e nomi espliciti per componenti, servizi e modelli.
+
+## 7. Linee Guida per i Test
+
+Colloca i test sotto `tests/`.
+
+Nomina i progetti di test con suffisso `.Tests`.
+
+Preferisci xUnit per i test .NET, salvo adozione esplicita di un framework diverso nel repository.
+
+Usa nomi di test descrittivi che indichino scenario e risultato atteso, ad esempio `GetPage_WhenPageExists_ReturnsContent`.
+
+Esegui l'intera suite di test prima di aprire una pull request, quando esistono progetti di test.
+
+## 8. Linee Guida per Commit e Pull Request
+
+La cronologia attuale contiene solo un commit di inizializzazione, quindi non esiste ancora una convenzione rigida.
+
+Usa messaggi di commit brevi e imperativi, ad esempio `Add wiki API skeleton` o `Configure test project`.
+
+Le pull request devono includere un riepilogo breve, i passaggi di validazione, issue collegate quando rilevanti e screenshot o esempi API per modifiche visibili all'utente.
+
+## 9. Suggerimenti su Sicurezza e Configurazione
+
+Vedi shared/sicurezza-configurazione.md
+
+## 10. Flusso di Collaborazione
+
+Vedi shared/flusso-collaborazione.md
+
+## 11. Decisione Iniziale per Task Non Banali
+
+All'inizio di ogni task non banale, l'agente deve analizzare il prompt dell'utente e classificare il task per complessità, numero di layer coinvolti, rischio tecnico, durata stimata e necessità di lavoro per fasi.
+
+L'agente deve presentare sempre questa domanda e fermarsi finché l'utente non risponde con `A`, `B`, `C` oppure `D`:
+
+- `A. Applica Modalità piano`
+- `B. Applica Modalità piano e la skill [dotnet-task-decomposition](C:\Users\Paolo\.codex\skills\custom\dotnet-task-decomposition\SKILL.md)`
+- `C. Applica la skill [dotnet-task-decomposition](C:\Users\Paolo\.codex\skills\custom\dotnet-task-decomposition\SKILL.md)`
+- `D. Nessuna delle due`
+
+L'agente deve marcare con `(raccomandata)` una sola opzione, determinata dinamicamente caso per caso.
+
+Raccomanda `A` se il task è ampio o ambiguo e richiede soprattutto pianificazione conversazionale, ma non richiede ancora necessariamente `PRD` e `PLAN` nel repository.
+
+Raccomanda `B` se il task è grande, rischioso, multi-fase, multi-layer o multi-sessione e richiede sia governance conversazionale sia disciplina documentale ed esecutiva nel repository.
+
+Raccomanda `C` se il task è complesso ma abbastanza definito da poter partire subito con `PRD`, `PLAN`, esecuzione per fasi e regole della skill.
+
+Raccomanda `D` se il task è piccolo, locale, chiaro e non richiede né pianificazione strutturata né decomposizione documentale.
+
+Se l'utente sceglie `A` o `B`, l'agente deve fermarsi, chiedere all'utente di attivare il toggle UI `Modalità piano` di Codex e attendere che l'utente prema Invio.
+
+Se l'utente sceglie `C`, l'agente deve applicare la skill `dotnet-task-decomposition` senza richiedere l'attivazione della `Modalità piano`.
+
+Se l'utente sceglie `D`, l'agente non deve usare né `Modalità piano` né la skill `dotnet-task-decomposition`.
+
+È vietato saltare la domanda iniziale sui task non banali, attivare implicitamente `Modalità piano`, applicare implicitamente la skill `dotnet-task-decomposition`, continuare dopo la scelta `A` o `B` senza conferma dell'utente dopo l'attivazione del toggle UI, o reinterpretare la scelta dell'utente in modo diverso da `A`, `B`, `C`, `D`.
+
+## Precedenza delle Istruzioni
+
+1. `shared/workflow-operativo.md` prevale per aspetti operativi.
+2. Gli altri file `shared/*.md` prevalgono per le regole condivise non operative.
+3. `AGENTS.md` contiene solo istruzioni sulla struttura del progetto che non contraddicono i moduli condivisi.
